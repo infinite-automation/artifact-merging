@@ -1,6 +1,6 @@
-name: Merge artifacts
+name: Merge artifacts 
 
-on: [push, workflow_dispatch]
+on: [push]
 
 jobs:
   merge:
