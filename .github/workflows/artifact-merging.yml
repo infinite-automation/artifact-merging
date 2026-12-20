@@ -6,21 +6,26 @@ jobs:
   merge:
     runs-on: ubuntu-latest
     steps:
-      - run: echo "Hello from file 1" > file1.txt
+      - name: Create file1.txt
+        run: echo "Hello from file 1" > file1.txt
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload file-1
+        uses: actions/upload-artifact@v4
         with:
           name: file-1
           path: file1.txt
 
-      - run: echo "Hello from file 2" > file2.txt
+      - name: Create file2.txt
+        run: echo "Hello from file 2" > file2.txt
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload file-2
+        uses: actions/upload-artifact@v4
         with:
           name: file-2
           path: file2.txt
 
-      - uses: actions/upload-artifact/merge@v4
+      - name: Merge all artifacts
+        uses: actions/upload-artifact/merge@v4
         with:
           name: merged-files
           pattern: '*'
